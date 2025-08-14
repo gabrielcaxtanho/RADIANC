@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>INTURE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleformentrega.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dados para Entrega</title>
+</head>
+<body>
+    <!-- MENU SUPERIOR -->
+    <header class="top-bar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='lotus.png') }}" alt="Logo" class="logo-icon" style="border-radius: 10px; width: 100px;height: auto; ">
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="o que está buscando hoje?">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+
+         <div class="menu-icons">
+        <a href="produtos"><i class="fa-solid fa-list"></i> Nossos Produtos</a>
+        <a href="/"><i class="fa-solid fa-house"></i> Início</a>
+        <a href="ajuda"><i class="fas fa-question-circle"></i> ajuda</a>
+        <a href="carrinho"><i class="fas fa-shopping-bag"></i> carrinho</a>
+
+
+    </div>
+    </header>
+           <h2 class="form-title">Preencha os dados para finalizar seu pedido</h2>
+
+        <form method="POST" action="{{ url_for('finalizar_pedido') }}" class="form-container">
+            <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="telefone">Telefone para Contato</label>
+                <input type="text" id="telefone" name="telefone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="endereco">Endereço para Entrega</label>
+                <textarea id="endereco" name="endereco" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="submit-button">Concluir Pedido</button>
+        </form>
+
+        <h3 class="resumo-title">Resumo do Pedido:</h3>
+        <ul class="resumo-pedido">
+            {% for item in session['carrinho'] %}
+                <li>{{ item['nome'] }} - R$ {{ item['preco'] }}</li>
+            {% endfor %}
+        </ul>
+
+    <footer class="rodape">
+        <p>&copy; 2025 Inture. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>

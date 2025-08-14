@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedidos - Inture Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- MENU SUPERIOR -->
+    <header class="top-bar">
+        <div class="menu2header">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='lotus.png') }}" alt="Logo" class="logo-icon" style="border-radius: 10px; width: 100px;height: auto; " ">
+            </div>
+        <div class="menu3header">
+            <div class="search-box">
+                <input type="text" placeholder="o que está buscando hoje?">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            </div>
+        </div>
+        <div class="menu-icons">
+        <a href="produtos"><i class="fa-solid fa-list"></i> Nossos Produtos</a>
+        <a href="/"><i class="fa-solid fa-house"></i> Início</a>
+        <a href="ajuda"><i class="fas fa-question-circle"></i> ajuda</a>
+        <a href="carrinho"><i class="fas fa-shopping-bag"></i> carrinho</a>
+
+
+    </div>
+    </header>
+    <!-- SEÇÃO DE PROMOÇÃO -->
+    <section class="promo-banner">
+        <div class="promo-content">
+            <h1>Área Administrativa</h1>
+            <p>Gerencie os pedidos realizados pelos clientes da Inture</p>
+            <div class="promo-details">
+                <a href="/" class="promo-link">início</a>
+                <span class="separator">•</span>
+                <a href="/admin_pedidos" class="promo-link">admin</a>
+                <span class="separator">•</span>
+                <a href="/produtos" class="promo-link">produtos</a>
+            </div>
+            <div class="promo-description">
+                <h2>Pedidos Realizados</h2>
+                <p>Abaixo estão listados todos os pedidos feitos pelos clientes através do site. Verifique os dados com atenção.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABELA DE PEDIDOS -->
+    <section class="intro">
+        {% if pedidos %}
+            <table style="width: 90%; margin: 0 auto; border-collapse: collapse; margin-top: 20px;">
+                <thead>
+                    <tr style="background-color: #eee;">
+                        <th style="padding: 10px; border: 1px solid #ccc;">ID</th>
+                        <th style="padding: 10px; border: 1px solid #ccc;">Nome</th>
+                        <th style="padding: 10px; border: 1px solid #ccc;">Email</th>
+                        <th style="padding: 10px; border: 1px solid #ccc;">Telefone</th>
+                        <th style="padding: 10px; border: 1px solid #ccc;">Endereço</th>
+                        <th style="padding: 10px; border: 1px solid #ccc;">Data</th>
+                        <th style="padding: 10px; border: 1px solid #ccc;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pedido in pedidos %}
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #ccc;">{{ pedido.id }}</td>
+                        <td style="padding: 10px; border: 1px solid #ccc;">{{ pedido.nome_cliente }}</td>
+                        <td style="padding: 10px; border: 1px solid #ccc;">{{ pedido.email }}</td>
+                        <td style="padding: 10px; border: 1px solid #ccc;">{{ pedido.telefone }}</td>
+                        <td style="padding: 10px; border: 1px solid #ccc;">{{ pedido.endereco }}</td>
+                        <td style="padding: 10px; border: 1px solid #ccc;">{{ pedido.data_pedido.strftime('%d/%m/%Y') }}</td>
+                        <td style="padding: 10px; border: 1px solid #ccc; text-align: center;">
+                            <form action="{{ url_for('excluir_pedido', pedido_id=pedido.id) }}" method="post" style="display:inline;" onsubmit="return confirmarExclusao();">
+                                <button type="submit" style="background-color: red; color: white; padding: 5px 10px; border: none; border-radius: 4px;">Excluir</button>
+                            </form>
+                            <form action="{{ url_for('marcar_entregue', pedido_id=pedido.id) }}" method="post" style="display:inline;" onsubmit="return confirmarAlteracaoStatus({{ 'true' if pedido.entregue else 'false' }});">
+                                <button type="submit"
+    style="background-color: {{ 'green' if pedido.entregue else 'orange' }}; color: white; padding: 5px 10px; border: none; border-radius: 4px;">
+    {{ 'Entregue' if pedido.entregue else 'Pendente' }}
+</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p style="text-align: center; margin-top: 20px;">Nenhum pedido encontrado.</p>
+        {% endif %}
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <p>© 2025 Inture. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- SCRIPTS DE CONFIRMAÇÃO -->
+    <script>
+        function confirmarExclusao() {
+            return confirm("Tem certeza que deseja excluir este pedido?");
+        }
+
+        function confirmarAlteracaoStatus(entregue) {
+            let statusAtual = entregue ? "ENTREGUE" : "PENDENTE";
+            let novoStatus = entregue ? "PENDENTE" : "ENTREGUE";
+            return confirm(`O status atual é "${statusAtual}". Deseja alterar para "${novoStatus}"?`);
+        }
+    </script>
+</body>
+</html>

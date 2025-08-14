@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>RADIANCE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- MENU SUPERIOR -->
+    <header class="top-bar">
+        <div class="menu2header">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='lotus.png') }}" alt="Logo" class="logo-icon" style="border-radius: 10px; width: 100px;height: auto; " ">
+            </div>
+        <div class="menu3header">
+            <div class="search-box">
+                <input type="text" placeholder="o que está buscando hoje?">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            </div>
+        </div>
+        <div class="menu-icons">
+        <a href="produtos"><i class="fa-solid fa-list"></i> Nossos Produtos</a>
+        <a href="/"><i class="fa-solid fa-house"></i> Início</a>
+        <a href="ajuda"><i class="fas fa-question-circle"></i> ajuda</a>
+        <a href="carrinho"><i class="fas fa-shopping-bag"></i> carrinho</a>
+
+
+    </div>
+    </header>
+
+     <!-- CONTEÚDO PRINCIPAL -->
+    <section class="intro">
+        <h1>Bem-vindo à Radiance</h1>
+        <p>Descubra o melhor da beleza natural com ofertas exclusivas e produtos incríveis para você se cuidar todos os dias.</p>
+    </section>
+
+    <!-- Nova Seção de Promoção -->
+    <section class="promo-banner" style="background: #f8f8f8;">
+                <h2 style="font-size: 1.8rem; margin-bottom: 25px; margin-top: 40px; display: flex; justify-content: center; margin-top: 63px;">Mais vendidos do Ano</h2>
+
+  <div class="carousel-container">
+    <div class="carousel-track">
+      <img src="{{ url_for('static', filename='carrossel1.png') }}" alt="Slide 1" class="carousel-image">
+      <img src="{{ url_for('static', filename='carrossel2.png') }}" alt="Slide 2" class="carousel-image">
+      <img src="{{ url_for('static', filename='carrossel3.jpg') }}" alt="Slide 3" class="carousel-image">
+    </div>
+    <button class="carousel-button prev">&#10094;</button>
+    <button class="carousel-button next">&#10095;</button>
+  </div>
+</section>
+<!-- ================= Informativo ================= -->
+<section class="info-section">
+    <h2>Cuide-se com atenção</h2>
+    <div class="info-cards">
+
+        <!-- Card 1: Autocuidado -->
+        <div class="info-card">
+            <i class="fas fa-heart fa-2x" style="color:#e74c3c;"></i>
+            <h3>Autocuidado Diário</h3>
+            <p>Praticar hábitos saudáveis, hidratação e momentos de relaxamento ajudam a melhorar sua qualidade de vida. <i class="fas fa-smile-beam"></i></p>
+        </div>
+
+        <!-- Card 2: Produtos Naturais -->
+        <div class="info-card">
+            <i class="fas fa-leaf fa-2x" style="color:#27ae60;"></i>
+            <h3>Por que usar produtos naturais?</h3>
+            <p>Produtos naturais respeitam a sua pele, reduzem alergias e possuem benefícios terapêuticos. <i class="fas fa-spa"></i></p>
+        </div>
+
+        <!-- Card 3: Alimentação saudável -->
+        <div class="info-card">
+            <i class="fas fa-apple-alt fa-2x" style="color:#f39c12;"></i>
+            <h3>Alimentação equilibrada</h3>
+            <p>Manter uma dieta balanceada ajuda seu corpo a absorver melhor os nutrientes e aumenta sua energia. <i class="fas fa-carrot"></i></p>
+        </div>
+
+        <!-- Card 4: Exercícios -->
+        <div class="info-card">
+            <i class="fas fa-running fa-2x" style="color:#3498db;"></i>
+            <h3>Exercícios regulares</h3>
+            <p>Atividades físicas diárias mantêm a saúde cardiovascular e reduzem o estresse. <i class="fas fa-dumbbell"></i></p>
+        </div>
+
+        <!-- Card 5: Sono de qualidade -->
+        <div class="info-card">
+            <i class="fas fa-bed fa-2x" style="color:#9b59b6;"></i>
+            <h3>Sono de qualidade</h3>
+            <p>Ter boas noites de sono ajuda na regeneração celular, memória e bem-estar geral. <i class="fas fa-moon"></i></p>
+        </div>
+
+        <!-- Card 6: Hidrate-se -->
+        <div class="info-card">
+            <i class="fas fa-tint fa-2x" style="color:#1abc9c;"></i>
+            <h3>Hidratação diária</h3>
+            <p>Beber água regularmente mantém a pele saudável e melhora o funcionamento do corpo. <i class="fas fa-water"></i></p>
+        </div>
+
+    </div>
+</section>
+     <!-- Nova Seção de Promoção -->
+    <section class="promo-banner2" style="background: #f8f8f8;">
+        <h2 style="font-size: 1.8rem; margin-bottom: 25px; display: flex; justify-content: center; fechooo">Queridinhos do Mes</h2>
+  <div class="carousel-container2">
+
+    <div class="carousel-track2">
+      <img src="{{ url_for('static', filename='carrou0sel1.png') }}" alt="Slide 1" class="carousel-image2">
+      <img src="{{ url_for('static', filename='carrossel2.png') }}" alt="Slide 2" class="carousel-image2">
+      <img src="{{ url_for('static', filename='carrossel3.jpg') }}" alt="Slide 3" class="carousel-image2">
+    </div>
+    <button class="carousel-button prev">&#10094;</button>
+    <button class="carousel-button next">&#10095;</button>
+  </div>
+
+
+        <!-- ================= Feedback ================= -->
+<section class="feedback-section">
+    <h2>O que nossos clientes dizem</h2>
+    <div class="feedback-cards">
+        <div class="feedback-card"><strong>Ana Souza</strong>"Recebi meu pedido super rápido e amei a qualidade! Recomendo."</div>
+        <div class="feedback-card"><strong>Lucas Pereira</strong>"Produtos incríveis e atendimento impecável."</div>
+        <div class="feedback-card"><strong>Mariana Silva</strong>"Já comprei várias vezes e nunca me arrependi."</div>
+        <div class="feedback-card"><strong>João Santos</strong>"Chegou antes do prazo e embalado com muito cuidado."</div>
+    </div>
+</section>
+
+
+<!-- BOTÃO FLUTUANTE WHATSAPP -->
+<a href="https://wa.me/SEUNUMERO" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<footer class="rodape">
+    <p>&copy; 2025 Radiance. Todos os direitos reservados.</p>
+</footer>
+<script>
+document.querySelectorAll('.carousel-container, .carousel-container2').forEach(container => {
+    const track = container.querySelector('.carousel-track') || container.querySelector('.carousel-track2');
+    const slides = Array.from(track.children);
+    const prevButton = container.querySelector('.carousel-button.prev');
+    const nextButton = container.querySelector('.carousel-button.next');
+    let currentIndex = 0;
+
+    function updateCarousel() {
+        const slideWidth = slides[0].clientWidth;
+        track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+    }
+
+    nextButton.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateCarousel();
+    });
+
+    prevButton.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateCarousel();
+    });
+
+    window.addEventListener('resize', updateCarousel);
+
+    setInterval(() => nextButton.click(), 5000);
+});
+</script>
+
+</body>
+</html>
